@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Faculty Development Program | Capabl India</title>
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  <canvas id="stage" role="img" aria-label="Cooper waves beside a screen reading Welcome to Faculty Development Program, in front of Capabl Academy"></canvas>
+  <!-- Cooper's speech bubble on page 1 -->
+  <div id="hello" class="bubble"><p><strong>Hey, I am Cooper,</strong> your expert's assistant.</p></div>
+
+  <!-- Page 2: Cooper's question -->
+  <div id="ask" class="bubble"><p><strong>Can I have 3 volunteers</strong> from the audience, please?</p></div>
+
+  <!-- Page 3: Smark arrives. Page 4: he introduces himself -->
+  <div id="work" class="bubble"><p><strong>Hey, that's how I work.</strong> Little by little.</p></div>
+  <div id="name" class="bubble"><p><strong>Oh, btw, I am Smark.</strong> I am smart and my name is Mark,<br>so Smark.</p></div>
+  <div id="power" class="bubble"><p><strong>And I am powered</strong> by a…</p></div>
+
+  <!-- Page 8: can Smark do everything? -->
+  <div id="smart" class="bubble"><p><strong>You must be very smart, then.</strong> Can you do everything?</p></div>
+  <div id="yes" class="bubble"><p><strong>Well, yes,</strong> if you ask the right questions.<br>Let me show you how.</p></div>
+
+  <!-- Page 9: Cooper's question. Page 10: Smark's verdict. Page 11: his better version -->
+  <div id="teach" class="bubble"><p>“Explain how to teach AI to<br>engineering faculty”</p></div>
+  <div id="better" class="bubble"><p><strong>Could be better.</strong></p></div>
+  <div id="prompt" class="bubble"><p><strong>Try asking:</strong> “How can we empower college faculty with AI and AI agents, covering practical aspects of their work, to improve efficiency in a hands-on manner?”</p></div>
+
+  <!-- Pages 13-24: Cooper's prompt (bubble) and Smark's refined prompt (card) for each technique.
+       <mark> highlights what was added to the prompt -->
+  <div id="few" class="bubble ask"><p>“Provide a 3-line structured summary on [YOUR TOPIC]”</p></div>
+  <div id="few2" class="card">
+    <h2>Refined prompt</h2>
+    <p>Provide a 3-line structured summary on [YOUR TOPIC]</p>
+    <div class="added">
+      <p><b>Example Input:</b> Bias and fairness in AI recommendations</p>
+      <p>– <b>Main claim:</b> AI recommendation systems often amplify biases related to gender, language, or region, leading to unfair exposure or disadvantage for certain user groups.</p>
+      <p>– <b>Key method:</b> Researchers study this by collecting real-world recommendation logs and user feedback, then measuring bias through metrics such as exposure imbalance, diversity, and perceived fairness in surveys.</p>
+      <p>– <b>Main limitation:</b> Many current fairness metrics are simplified and may not capture nuanced cultural or contextual notions of fairness, making it hard to generalize findings across platforms or regions.</p>
+    </div>
+  </div>
+
+  <div id="chain" class="bubble ask"><p>“You are reading a recent paper on [YOUR RESEARCH TOPIC]. The authors claim their method advances the state of the art, but some parts of the methodology and results are not fully explained. Your task is to write a detailed review of the paper.”</p></div>
+  <div id="chain2" class="card">
+    <h2>Refined prompt</h2>
+    <p>You are reading a recent paper on [YOUR RESEARCH TOPIC]. The authors claim their method advances the state of the art, but some parts of the methodology and results are not fully explained. Your task is to write a detailed review of the paper.</p>
+    <div class="added">
+      <p>Walk me through your evaluation process step by step before giving the review. First, summarize the main claim and the key evidence. Then, identify any assumptions, missing controls, or potential biases in the design. Finally, outline how you would replicate or extend this study to test its robustness.</p>
+    </div>
+  </div>
+
+  <div id="role" class="bubble ask"><p>“Summarize this paper<br>https://arxiv.org/abs/1706.03762”</p></div>
+  <div id="role2" class="card">
+    <h2>Refined prompt</h2>
+    <p class="big">“<mark>Think of yourself as an AI professor</mark> and summarize this research paper, https://arxiv.org/abs/1706.03762 <mark>in 3 points suitable for a PhD admissions committee evaluating AI research depth.</mark>”</p>
+  </div>
+
+  <!-- Page 25: Smark's last word -->
+  <div id="wait" class="bubble close"><p><strong>Wait, there's one more</strong> called Context Prompting.</p></div>
+  <div id="context" class="bubble close"><p>Every time we refined the prompt and added more background info and important context, we used <strong>Context Prompting.</strong></p></div>
+
+  <!-- Page 26: the four tips on the screen are in src/promptlab.js -->
+  <div id="tips" class="bubble"><p><strong>And of course,</strong> some more tips and<br>tricks for prompting.</p></div>
+
+  <!-- Page 27: Cooper is confused. Page 28: the master prompt -->
+  <div id="which" class="bubble"><p>Then which ones<br><strong>should we use?</strong></p></div>
+  <div id="all" class="bubble"><p><strong>All of them!</strong></p></div>
+  <div id="master" class="card">
+    <h2>Master prompt</h2>
+    <p><b>ROLE / PERSONA:</b> <span>Elementary school teacher</span></p>
+    <p><b>TASK / GOAL:</b> <span>Explain Quantum Physics</span></p>
+    <p><b>CONTEXT / INPUT:</b> <span>For teaching 5th grade students on their visit to a science museum</span></p>
+    <p><b>CONSTRAINTS / FORMAT:</b> <span>Tell it like a story.</span></p>
+    <p><b>EXAMPLES:</b> <span>Once upon a time… Make creative characters.</span></p>
+    <p><b>CHAIN-OF-THOUGHT:</b> <span>Think deeply about how a 5th grader will understand and what questions they might ask.</span></p>
+    <p><b>MULTI-TURN:</b> <span>Ask me further questions to formulate the result better.</span></p>
+    <p><b>QUALITY STANDARDS:</b> <span>It should be of Walt Disney standard for kids.</span></p>
+    <p><b>NEGATIVE PROMPTING (what NOT to do):</b> <span>Do not use exceptional or tough scientific jargon. Do not go beyond the Indian context.</span></p>
+  </div>
+
+  <!-- Pages 29-31: from the talk to the tool -->
+  <div id="talk" class="bubble ask"><p><strong>Now I feel I can have better<br>conversations with ChatGPT</strong> to create slides, reports and images.</p></div>
+  <div id="tool" class="bubble ask"><p><strong>Oh no!!</strong> You know the talk but not the tool.<br>Come with me.</p></div>
+  <div id="notebook" class="bubble"><p>Let's start with<br><strong>Gemini Notebook</strong></p></div>
+  <div id="link" class="bubble link"><a href="https://notebooklm.google.com/" target="_blank" rel="noopener">notebooklm.google.com</a></div>
+
+  <!-- Page 33: Napkin -->
+  <div id="napkin" class="bubble"><p><strong>Meet Napkin:</strong> paste your text, pick a visual,<br>and edit every bit of it!</p></div>
+  <div id="napkinLink" class="bubble link"><a href="https://www.napkin.ai/" target="_blank" rel="noopener">napkin.ai</a></div>
+
+  <!-- Page 32: only the start. Pages 34-35: Claude -->
+  <div id="cool" class="bubble ask"><p><strong>This is cool, right?</strong> But this is not the end,<br>just the start.</p></div>
+  <div id="daily" class="bubble"><p>Claude lets AI enter<br><strong>your daily workspace</strong></p></div>
+  <div id="artifacts" class="bubble"><p>It also lets you make visuals<br>cooler than just slides,<br>known as <strong>Artifacts</strong></p></div>
+  <div id="claudeLink" class="bubble link"><a href="https://claude.ai/" target="_blank" rel="noopener">claude.ai</a></div>
+
+  <!-- Page 36: Fathom -->
+  <div id="fathom" class="bubble"><p><strong>Meet Fathom:</strong> it joins your online meetings<br>and writes the notes for you!</p></div>
+  <div id="fathomLink" class="bubble link"><a href="https://fathom.video/" target="_blank" rel="noopener">fathom.video</a></div>
+
+  <!-- Pages 37-38: the classroom, before and after Curipod -->
+  <div id="ohNo" class="bubble ask"><p><strong>Oh no!</strong> No one's listening<br>to the teacher.</p></div>
+  <div id="fixIt" class="bubble ask"><p><strong>Let's fix this!</strong></p></div>
+  <div id="updated" class="bubble"><p>Now we work with<br><strong>updated classrooms!</strong></p></div>
+  <div id="curipodLink" class="bubble link"><a href="https://curipod.com/" target="_blank" rel="noopener">curipod.com</a></div>
+
+  <!-- Pages 39-40: Genially -->
+  <div id="more" class="bubble"><p>Curipod lets us build<br>interactive classes, but<br>we can do more. <strong>A lot more!</strong></p></div>
+  <div id="genially" class="bubble"><p><strong>Meet Genially:</strong> here, everyone learns<br>by playing study games!</p></div>
+  <div id="geniallyLink" class="bubble link"><a href="https://genially.com/" target="_blank" rel="noopener">genially.com</a></div>
+
+  <!-- Pages 41-42: HeyGen -->
+  <div id="repository" class="bubble"><p>As educators, we are<strong>a huge repository<br>of knowledge</strong>that people search for<br>on the internet.</p></div>
+  <div id="channels" class="bubble"><p>Why not turn it into content<br>for our students and<br><strong>our own channels?</strong></p></div>
+  <div id="heygen" class="bubble"><p><strong>Meet HeyGen:</strong> type your lesson, and<br>your avatar turns it into a video!</p></div>
+  <div id="heygenLink" class="bubble link"><a href="https://www.heygen.com/" target="_blank" rel="noopener">heygen.com</a></div>
+
+  <!-- Pages 43-45: the library that turns into a research lab -->
+  <div id="doing" class="bubble ask"><p>What are they <strong>doing?</strong></p></div>
+  <div id="researching" class="bubble"><p>They are <b>researching.</b></p></div>
+  <div id="tedious" class="bubble ask"><p>That looks <b>tedious,</b><br>even with a computer.</p></div>
+  <div id="rightTool" class="bubble"><p>Only because <strong>the right tool</strong> is not being used.</p></div>
+  <div id="researchAgents" class="bubble"><p>Now people experiment, and<br><b>AI agents</b> search, draw and write.</p></div>
+  <div id="elicitLink" class="bubble link"><a href="https://elicit.com/" target="_blank" rel="noopener">elicit.com</a></div>
+  <div id="consensusLink" class="bubble link"><a href="https://consensus.app/" target="_blank" rel="noopener">consensus.app</a></div>
+  <div id="paperpalLink" class="bubble link"><a href="https://paperpal.com/" target="_blank" rel="noopener">paperpal.com</a></div>
+
+  <!-- Pages 46-48: Google AI Studio -->
+  <div id="everBuilt" class="bubble"><p>Have you ever built<strong>your own app<br>or website?</strong></p></div>
+  <div id="whyWould" class="bubble ask"><p><b>Why would I?</b></p></div>
+  <div id="online" class="bubble"><p>Everything is now accessible<br>and online. Even <b>this world</b><br>where we are talking<strong>was built as a website!</strong></p></div>
+  <div id="waitWhat" class="bubble ask"><p><b>Wait, what?</b></p></div>
+  <div id="showYou" class="bubble"><p><b>Come, let me show you!</b></p></div>
+  <div id="studio" class="bubble"><p><strong>Meet Google AI Studio:</strong> describe it in plain<br>words, and it gets built!</p></div>
+  <div id="studioLink" class="bubble link"><a href="https://aistudio.google.com/" target="_blank" rel="noopener">aistudio.google.com</a></div>
+
+  <!-- Pages 49-52: the process people follow, n8n, thank you, graduation -->
+  <div id="process" class="bubble ask"><p>You know, Smark, most people can't<br>just automate everything. They have<br>a process to follow.<strong>A process not easily broken.</strong></p></div>
+  <div id="onward" class="bubble ask"><p>Then let's <b>automate the process</b><br>without completely changing it!</p></div>
+  <div id="n8nLink" class="bubble link"><a href="https://n8n.io/" target="_blank" rel="noopener">n8n.io</a></div>
+  <div id="thanks" class="bubble ask"><p><b>Now I feel a lot more</b><br><b>confident in AI.</b> Thanks, Smark!</p></div>
+  <div id="happy" class="bubble ask"><p><b>Happy to help!</b> Be sure to share<br>your doubts, questions and curiosities.</p></div>
+  <div id="wipe"></div>
+
+  <!-- Page 2: the rules -->
+  <main id="deck">
+    <section class="page">
+      <h2>Three volunteers, one story</h2>
+      <ol>
+        <li>The expert selects a word.</li>
+        <li><b>Volunteer 1</b> starts with a few sentences.</li>
+        <li><b>Volunteer 2</b> continues from there.</li>
+        <li><b>Volunteer 3</b> finishes it.</li>
+      </ol>
+      <a href="https://techwelkin.com/tools/random-nouns-generator/" target="_blank" rel="noopener">techwelkin.com/tools/random-nouns-generator</a>
+    </section>
+  </main>
+
+  <!-- slides.html works on every host; many also show it as /slides -->
+  <a id="all-slides" href="./slides.html" target="slides" aria-label="View all slides" onclick="this.blur()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="10" width="18" height="11" rx="2"/><path d="M5 6.500h14M7.500 3h9"/></svg>
+    <span>View all slides</span>
+  </a>
+  <div id="tag"></div>
+  <div id="loader">Loading…</div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
