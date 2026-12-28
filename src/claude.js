@@ -1,9 +1,10 @@
-// The Claude room: a warm office with the connector logos floating over it.
-// Artifacts (a chart, a solar system, a 3D graph) can pop up from the laptops.
+// The Claude room: a warm office. Artifacts (a chart, a solar system, a 3D graph) can pop up from
+// the laptops, boards can open over the table (claudeboards.js), and connector logos can fly in.
 // Logo sheets: public/claude.svg and public/connectors.svg (6 x 4 tiles).
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { createClaudeBoards } from './claudeboards.js';
 import { canvasTexture, seeded } from './textures.js';
 
 // where the 24 connector tiles float: [x, y]
@@ -17,7 +18,7 @@ const DESKS = [-2.9, -0.37, 2.16]; // clear of Smark's bubble
 const TITLES = ['Live chart', 'Solar system', '3D graph'];
 const { sin, cos, PI } = Math;
 
-export function createClaudeRoom({ logo, connectors }) {
+export function createClaudeRoom({ logo, connectors, pictures }) {
   const root = new THREE.Group();
   const std = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.65, ...o });
   const M = {
@@ -189,12 +190,20 @@ export function createClaudeRoom({ logo, connectors }) {
   const tint = new THREE.Color();
   const dummy = new THREE.Object3D();
 
-  // show: 0 (no artifacts) to 1 (all three windows open)
-  function update(time, show) {
+  const boards = createClaudeBoards(pictures);
+  root.add(boards.root);
+
+  // show: 0 (no artifacts) to 1 (all three windows open); tools: the same for the connector tiles;
+  // up and topic: the board over the table
+  function update(time, { show, tools, up, topic }) {
+    boards.update(time, up, topic);
     title.position.set(0, 5.45 + 0.07 * sin(time * 1.1), -2);
     title.rotation.set(0, 0.06 * sin(time * 0.6), 0.01 * sin(time * 0.8));
     tiles.forEach((tile, i) => {
       const t = time + i * 1.9;
+      const k = THREE.MathUtils.clamp(tools * 2.2 - i * 0.05, 0, 1);
+      tile.visible = k > 0;
+      tile.scale.setScalar(Math.max(0.001, 1 + 2.4 * (k - 1) ** 3 + 1.4 * (k - 1) ** 2)); // overshoots a little
       tile.position.y = PLACES[i][1] + 0.05 * sin(t * 1.2);
       tile.rotation.set(0, 0.22 * sin(t * 0.7), 0.05 * sin(t * 0.9));
     });
@@ -223,6 +232,6 @@ export function createClaudeRoom({ logo, connectors }) {
     graph.instanceMatrix.needsUpdate = true;
     graph.instanceColor.needsUpdate = true;
   }
-  update(0, 1);
+  update(0, { show: 1, tools: 1, up: 1, topic: 0 });
   return { root, update };
 }

@@ -49,6 +49,7 @@ export function createEntrance({ cooper, volunteers, smark, llm, promptLab, note
     tech: 0, few: 0, few2: 0, chain: 0, chain2: 0, role: 0, role2: 0, wait: 0, context: 0, tips: 0, which: 0, confused: 0, all: 0, master: 0,
     talk: 0, tool: 0, go: 0, goTurn: 0, goStride: 0, enter2: 0, notebook: 0, link: 0,
     cool: 0, go2: 0, enter3: 0, daily: 0, claudeLink: 0, artifacts: 0, show: 0,
+    claude: 0, projects: 0, makeIt: 0, testTime: 0, quiz: 0, quizLink: 0, book: 0, bookLink: 0, skills: 0, tools: 0, up: 0, topic: 0,
     go3: 0, enter4: 0, napkin: 0, napkinLink: 0,
     process: 0, onward: 0, go4: 0, enter5: 0, fathom: 0, fathomLink: 0, go5: 0, enter6: 0, ohNo: 0, fixIt: 0, fix: 0, updated: 0, curipodLink: 0, go6: 0, enter7: 0, more: 0, genially: 0, geniallyLink: 0, go7: 0, enter8: 0,
     repository: 0, channels: 0, heygen: 0, heygenLink: 0, go8: 0, enter9: 0,
@@ -297,177 +298,226 @@ export function createEntrance({ cooper, volunteers, smark, llm, promptLab, note
     .to(s, { cool: 1, duration: 0.35, ease: 'power2.out' }, p32 + 0.35);
   stops.push(tl.duration());
 
-  // Page 33: the Napkin room
+  // Page 33: the Claude room
   const p33 = stops.at(-1);
   tl.to(s, { cool: 0, link: 0, duration: 0.3, ease: 'power2.in' }, p33);
-  const there3 = walkTo(3, p33, 'go2', 'enter3');
+  const there4 = walkTo(4, p33, 'go2', 'enter4');
+  tl.to(s, { claude: 1, duration: 0.35, ease: 'power2.out' }, there4 + 0.4)
+    .to(s, { claudeLink: 1, duration: 0.35, ease: 'power2.out' }, there4 + 0.8);
+  stops.push(tl.duration());
+
+  // the boards over the table: 0 projects, 1 quiz, 2 digital book, 3 skills, 4 connectors
+  const openBoard = (topic, at) => tl.set(s, { topic }, at).to(s, { up: 1, duration: 0.9, ease: 'back.out(1.3)' }, at + 0.02);
+  const closeBoard = (at) => tl.to(s, { up: 0, duration: 0.45, ease: 'power2.in' }, at);
+
+  // Page 34: creating projects
+  const p34 = stops.at(-1);
+  tl.to(s, { claude: 0, claudeLink: 0, duration: 0.3, ease: 'power2.in' }, p34)
+    .to(s, { projects: 1, duration: 0.35, ease: 'power2.out' }, p34 + 0.35);
+  openBoard(0, p34 + 0.7);
+  stops.push(tl.duration());
+
+  // Page 35: creating artifacts. Cooper asks, and they pop up from the laptops
+  const p35 = stops.at(-1);
+  tl.to(s, { projects: 0, duration: 0.3, ease: 'power2.in' }, p35)
+    .to(s, { makeIt: 1, duration: 0.35, ease: 'power2.out' }, p35 + 0.6)
+    .to(s, { present: 1, duration: 0.6, ease: 'back.out(1.4)' }, p35 + 0.6)
+    .to(s, { show: 1, duration: 1.8, ease: 'none' }, p35 + 2.4)
+    .to(s, { artifacts: 1, claudeLink: 1, duration: 0.35, ease: 'power2.out' }, p35 + 3.8);
+  closeBoard(p35);
+  stops.push(tl.duration());
+
+  // Page 36: take the quiz, an artifact itself
+  const p36 = stops.at(-1);
+  tl.to(s, { makeIt: 0, artifacts: 0, claudeLink: 0, duration: 0.3, ease: 'power2.in' }, p36)
+    .to(s, { present: 0, duration: 0.5, ease: 'sine.inOut' }, p36)
+    .to(s, { show: 0, duration: 0.7, ease: 'none' }, p36)
+    .to(s, { testTime: 1, duration: 0.35, ease: 'power2.out' }, p36 + 0.7)
+    .to(s, { quiz: 1, duration: 0.35, ease: 'power2.out' }, p36 + 2.2)
+    .to(s, { quizLink: 1, duration: 0.35, ease: 'power2.out' }, p36 + 2.6);
+  openBoard(1, p36 + 1);
+  stops.push(tl.duration());
+
+  // Page 37: the LeetCode booklet, a digital book made as an artifact
+  const p37 = stops.at(-1);
+  tl.to(s, { testTime: 0, quiz: 0, quizLink: 0, duration: 0.3, ease: 'power2.in' }, p37)
+    .to(s, { book: 1, duration: 0.35, ease: 'power2.out' }, p37 + 1.3)
+    .to(s, { bookLink: 1, duration: 0.35, ease: 'power2.out' }, p37 + 1.7);
+  closeBoard(p37);
+  openBoard(2, p37 + 0.55);
+  stops.push(tl.duration());
+
+  // Page 38: creating skills
+  const p38 = stops.at(-1);
+  tl.to(s, { book: 0, bookLink: 0, duration: 0.3, ease: 'power2.in' }, p38)
+    .to(s, { skills: 1, duration: 0.35, ease: 'power2.out' }, p38 + 1.2);
+  closeBoard(p38);
+  openBoard(3, p38 + 0.55);
+  stops.push(tl.duration());
+
+  // Page 39: the connectors fly in
+  const p39 = stops.at(-1);
+  tl.to(s, { skills: 0, duration: 0.3, ease: 'power2.in' }, p39)
+    .to(s, { tools: 1, duration: 2, ease: 'none' }, p39 + 0.4)
+    .to(s, { daily: 1, duration: 0.35, ease: 'power2.out' }, p39 + 1.6)
+    .to(s, { claudeLink: 1, duration: 0.35, ease: 'power2.out' }, p39 + 2);
+  closeBoard(p39);
+  openBoard(4, p39 + 2.2);
+  stops.push(tl.duration());
+
+  // Page 40: the Napkin room
+  const p40 = stops.at(-1);
+  tl.to(s, { daily: 0, claudeLink: 0, duration: 0.3, ease: 'power2.in' }, p40);
+  const there3 = walkTo(3, p40, 'go4', 'enter3');
   tl.to(s, { napkin: 1, duration: 0.35, ease: 'power2.out' }, there3 + 0.4)
     .to(s, { napkinLink: 1, duration: 0.35, ease: 'power2.out' }, there3 + 0.8);
   stops.push(tl.duration());
 
-  // Page 34: the Claude room
-  const p34 = stops.at(-1);
-  tl.to(s, { napkin: 0, napkinLink: 0, duration: 0.3, ease: 'power2.in' }, p34);
-  const there4 = walkTo(4, p34, 'go3', 'enter4');
-  tl.to(s, { daily: 1, duration: 0.35, ease: 'power2.out' }, there4 + 0.4)
-    .to(s, { claudeLink: 1, duration: 0.35, ease: 'power2.out' }, there4 + 0.8);
-  stops.push(tl.duration());
-
-  // Page 35: artifacts pop up from the laptops
-  const p35 = stops.at(-1);
-  tl.to(s, { daily: 0, duration: 0.3, ease: 'power2.in' }, p35)
-    .to(s, { artifacts: 1, duration: 0.35, ease: 'power2.out' }, p35 + 0.35)
-    .to(s, { show: 1, duration: 1.8, ease: 'none' }, p35 + 0.8)
-    .to(s, { present: 1, duration: 0.6, ease: 'back.out(1.4)' }, p35 + 1.2);
-  stops.push(tl.duration());
-
-  // Page 36: the Fathom room
-  const p36 = stops.at(-1);
-  tl.to(s, { artifacts: 0, claudeLink: 0, duration: 0.3, ease: 'power2.in' }, p36)
-    .to(s, { present: 0, duration: 0.5, ease: 'sine.inOut' }, p36)
-    .to(s, { show: 0, duration: 0.9, ease: 'none' }, p36);
-  const there5 = walkTo(5, p36 + 0.4, 'go4', 'enter5');
+  // Page 41: the Fathom room
+  const p41 = stops.at(-1);
+  tl.to(s, { napkin: 0, napkinLink: 0, duration: 0.3, ease: 'power2.in' }, p41);
+  const there5 = walkTo(5, p41, 'go3', 'enter5');
   tl.to(s, { fathom: 1, duration: 0.35, ease: 'power2.out' }, there5 + 0.4)
     .to(s, { fathomLink: 1, duration: 0.35, ease: 'power2.out' }, there5 + 0.8);
   stops.push(tl.duration());
 
-  // Page 37: a classroom where nobody listens
-  const p37 = stops.at(-1);
-  tl.to(s, { fathom: 0, fathomLink: 0, duration: 0.3, ease: 'power2.in' }, p37);
-  const there6 = walkTo(6, p37, 'go5', 'enter6');
+  // Page 42: a classroom where nobody listens
+  const p42 = stops.at(-1);
+  tl.to(s, { fathom: 0, fathomLink: 0, duration: 0.3, ease: 'power2.in' }, p42);
+  const there6 = walkTo(6, p42, 'go5', 'enter6');
   tl.to(s, { ohNo: 1, duration: 0.35, ease: 'power2.out' }, there6 + 2) // time to look around first
     .to(s, { confused: 1, duration: 0.6, ease: 'back.out(1.6)' }, there6 + 1.8)
     .to(s, { fixIt: 1, duration: 0.35, ease: 'power2.out' }, there6 + 4.8);
   stops.push(tl.duration());
 
-  // Page 38: Smark turns it into a Curipod class
-  const p38 = stops.at(-1);
-  tl.to(s, { ohNo: 0, fixIt: 0, duration: 0.3, ease: 'power2.in' }, p38)
-    .to(s, { confused: 0, duration: 0.5, ease: 'sine.inOut' }, p38)
-    .to(s, { smarkWave: 1, duration: 0.4, ease: 'sine.inOut' }, p38 + 0.1)
-    .to(s, { fix: 1, duration: 3.8, ease: 'sine.inOut' }, p38 + 0.3)
-    .to(s, { smarkWave: 0, duration: 0.5, ease: 'sine.inOut' }, p38 + 2.6)
-    .to(s, { updated: 1, duration: 0.35, ease: 'power2.out' }, p38 + 4.2)
-    .to(s, { curipodLink: 1, duration: 0.35, ease: 'power2.out' }, p38 + 4.6);
+  // Page 43: Smark turns it into a Curipod class
+  const p43 = stops.at(-1);
+  tl.to(s, { ohNo: 0, fixIt: 0, duration: 0.3, ease: 'power2.in' }, p43)
+    .to(s, { confused: 0, duration: 0.5, ease: 'sine.inOut' }, p43)
+    .to(s, { smarkWave: 1, duration: 0.4, ease: 'sine.inOut' }, p43 + 0.1)
+    .to(s, { fix: 1, duration: 3.8, ease: 'sine.inOut' }, p43 + 0.3)
+    .to(s, { smarkWave: 0, duration: 0.5, ease: 'sine.inOut' }, p43 + 2.6)
+    .to(s, { updated: 1, duration: 0.35, ease: 'power2.out' }, p43 + 4.2)
+    .to(s, { curipodLink: 1, duration: 0.35, ease: 'power2.out' }, p43 + 4.6);
   stops.push(tl.duration());
 
-  // Page 39: Smark wants more
-  const p39 = stops.at(-1);
-  tl.to(s, { updated: 0, duration: 0.3, ease: 'power2.in' }, p39)
-    .to(s, { more: 1, duration: 0.35, ease: 'power2.out' }, p39 + 0.35);
+  // Page 44: Smark wants more
+  const p44 = stops.at(-1);
+  tl.to(s, { updated: 0, duration: 0.3, ease: 'power2.in' }, p44)
+    .to(s, { more: 1, duration: 0.35, ease: 'power2.out' }, p44 + 0.35);
   stops.push(tl.duration());
 
-  // Page 40: the Genially room, where everyone plays study games
-  const p40 = stops.at(-1);
-  tl.to(s, { more: 0, curipodLink: 0, duration: 0.3, ease: 'power2.in' }, p40);
-  const there7 = walkTo(7, p40, 'go6', 'enter7');
+  // Page 45: the Genially room, where everyone plays study games
+  const p45 = stops.at(-1);
+  tl.to(s, { more: 0, curipodLink: 0, duration: 0.3, ease: 'power2.in' }, p45);
+  const there7 = walkTo(7, p45, 'go6', 'enter7');
   tl.to(s, { genially: 1, duration: 0.35, ease: 'power2.out' }, there7 + 0.4)
     .to(s, { geniallyLink: 1, duration: 0.35, ease: 'power2.out' }, there7 + 0.8);
   stops.push(tl.duration());
 
-  // Page 41: Smark on what educators know
-  const p41 = stops.at(-1);
-  tl.to(s, { genially: 0, duration: 0.3, ease: 'power2.in' }, p41)
-    .to(s, { repository: 1, duration: 0.35, ease: 'power2.out' }, p41 + 0.35)
-    .to(s, { repository: 0, duration: 0.3, ease: 'power2.in' }, p41 + 5.6)
-    .to(s, { channels: 1, duration: 0.35, ease: 'power2.out' }, p41 + 5.95);
+  // Page 46: Smark on what educators know
+  const p46 = stops.at(-1);
+  tl.to(s, { genially: 0, duration: 0.3, ease: 'power2.in' }, p46)
+    .to(s, { repository: 1, duration: 0.35, ease: 'power2.out' }, p46 + 0.35)
+    .to(s, { repository: 0, duration: 0.3, ease: 'power2.in' }, p46 + 5.6)
+    .to(s, { channels: 1, duration: 0.35, ease: 'power2.out' }, p46 + 5.95);
   stops.push(tl.duration());
 
-  // Page 42: the HeyGen room, a new video every second
-  const p42 = stops.at(-1);
-  tl.to(s, { channels: 0, geniallyLink: 0, duration: 0.3, ease: 'power2.in' }, p42);
-  const there8 = walkTo(8, p42, 'go7', 'enter8');
+  // Page 47: the HeyGen room, a new video every second
+  const p47 = stops.at(-1);
+  tl.to(s, { channels: 0, geniallyLink: 0, duration: 0.3, ease: 'power2.in' }, p47);
+  const there8 = walkTo(8, p47, 'go7', 'enter8');
   tl.to(s, { heygen: 1, duration: 0.35, ease: 'power2.out' }, there8 + 0.4)
     .to(s, { heygenLink: 1, duration: 0.35, ease: 'power2.out' }, there8 + 0.8);
   stops.push(tl.duration());
 
-  // Page 43: the library, full of people looking for papers
-  const p43 = stops.at(-1);
-  tl.to(s, { heygen: 0, heygenLink: 0, duration: 0.3, ease: 'power2.in' }, p43);
-  const there9 = walkTo(9, p43, 'go8', 'enter9');
+  // Page 48: the library, full of people looking for papers
+  const p48 = stops.at(-1);
+  tl.to(s, { heygen: 0, heygenLink: 0, duration: 0.3, ease: 'power2.in' }, p48);
+  const there9 = walkTo(9, p48, 'go8', 'enter9');
   tl.to(s, { doing: 1, duration: 0.35, ease: 'power2.out' }, there9 + 0.4)
     .to(s, { researching: 1, duration: 0.35, ease: 'power2.out' }, there9 + 2.2);
   stops.push(tl.duration());
 
-  // Page 44: tedious, even with a computer
-  const p44 = stops.at(-1);
-  tl.to(s, { doing: 0, researching: 0, duration: 0.3, ease: 'power2.in' }, p44)
-    .to(s, { tedious: 1, duration: 0.35, ease: 'power2.out' }, p44 + 0.35)
-    .to(s, { rightTool: 1, duration: 0.35, ease: 'power2.out' }, p44 + 2.6);
+  // Page 49: tedious, even with a computer
+  const p49 = stops.at(-1);
+  tl.to(s, { doing: 0, researching: 0, duration: 0.3, ease: 'power2.in' }, p49)
+    .to(s, { tedious: 1, duration: 0.35, ease: 'power2.out' }, p49 + 0.35)
+    .to(s, { rightTool: 1, duration: 0.35, ease: 'power2.out' }, p49 + 2.6);
   stops.push(tl.duration());
 
-  // Page 45: the library turns into a research lab, from the floor to the ceiling
-  const p45 = stops.at(-1);
-  tl.to(s, { tedious: 0, rightTool: 0, duration: 0.3, ease: 'power2.in' }, p45)
-    .to(s, { smarkWave: 1, duration: 0.4, ease: 'sine.inOut' }, p45 + 0.1)
-    .to(s, { future: 1, duration: 4.4, ease: 'sine.inOut' }, p45 + 0.4)
-    .to(s, { smarkWave: 0, duration: 0.5, ease: 'sine.inOut' }, p45 + 2.6)
-    .to(s, { elicitLink: 1, consensusLink: 1, paperpalLink: 1, duration: 0.35, ease: 'power2.out' }, p45 + 4.9)
-    .to(s, { researchAgents: 1, duration: 0.35, ease: 'power2.out' }, p45 + 5.3);
+  // Page 50: the library turns into a research lab, from the floor to the ceiling
+  const p50 = stops.at(-1);
+  tl.to(s, { tedious: 0, rightTool: 0, duration: 0.3, ease: 'power2.in' }, p50)
+    .to(s, { smarkWave: 1, duration: 0.4, ease: 'sine.inOut' }, p50 + 0.1)
+    .to(s, { future: 1, duration: 4.4, ease: 'sine.inOut' }, p50 + 0.4)
+    .to(s, { smarkWave: 0, duration: 0.5, ease: 'sine.inOut' }, p50 + 2.6)
+    .to(s, { elicitLink: 1, consensusLink: 1, paperpalLink: 1, duration: 0.35, ease: 'power2.out' }, p50 + 4.9)
+    .to(s, { researchAgents: 1, duration: 0.35, ease: 'power2.out' }, p50 + 5.3);
   stops.push(tl.duration());
 
-  // Page 46: has Cooper ever built an app?
-  const p46 = stops.at(-1);
-  tl.to(s, { researchAgents: 0, duration: 0.3, ease: 'power2.in' }, p46)
-    .to(s, { everBuilt: 1, duration: 0.35, ease: 'power2.out' }, p46 + 0.35)
-    .to(s, { whyWould: 1, duration: 0.35, ease: 'power2.out' }, p46 + 2.6);
+  // Page 51: has Cooper ever built an app?
+  const p51 = stops.at(-1);
+  tl.to(s, { researchAgents: 0, duration: 0.3, ease: 'power2.in' }, p51)
+    .to(s, { everBuilt: 1, duration: 0.35, ease: 'power2.out' }, p51 + 0.35)
+    .to(s, { whyWould: 1, duration: 0.35, ease: 'power2.out' }, p51 + 2.6);
   stops.push(tl.duration());
 
-  // Page 47: this world is a website
-  const p47 = stops.at(-1);
-  tl.to(s, { everBuilt: 0, whyWould: 0, duration: 0.3, ease: 'power2.in' }, p47)
-    .to(s, { online: 1, duration: 0.35, ease: 'power2.out' }, p47 + 0.35)
-    .to(s, { waitWhat: 1, duration: 0.35, ease: 'power2.out' }, p47 + 4)
-    .to(s, { confused: 1, duration: 0.5, ease: 'sine.inOut' }, p47 + 4);
+  // Page 52: this world is a website
+  const p52 = stops.at(-1);
+  tl.to(s, { everBuilt: 0, whyWould: 0, duration: 0.3, ease: 'power2.in' }, p52)
+    .to(s, { online: 1, duration: 0.35, ease: 'power2.out' }, p52 + 0.35)
+    .to(s, { waitWhat: 1, duration: 0.35, ease: 'power2.out' }, p52 + 4)
+    .to(s, { confused: 1, duration: 0.5, ease: 'sine.inOut' }, p52 + 4);
   stops.push(tl.duration());
 
-  // Page 48: "Come, let me show you!" and into the Google AI Studio room
-  const p48 = stops.at(-1);
-  tl.to(s, { online: 0, waitWhat: 0, duration: 0.3, ease: 'power2.in' }, p48)
-    .to(s, { confused: 0, duration: 0.5, ease: 'sine.inOut' }, p48)
-    .to(s, { showYou: 1, duration: 0.35, ease: 'power2.out' }, p48 + 0.35)
-    .to(s, { smarkWave: 1, duration: 0.4, ease: 'sine.inOut' }, p48 + 0.35)
-    .to(s, { smarkWave: 0, duration: 0.4, ease: 'sine.inOut' }, p48 + 2.1)
-    .to(s, { showYou: 0, elicitLink: 0, consensusLink: 0, paperpalLink: 0, duration: 0.3, ease: 'power2.in' }, p48 + 2.7);
-  const there10 = walkTo(10, p48 + 2.7, 'go9', 'enter10');
+  // Page 53: "Come, let me show you!" and into the Google AI Studio room
+  const p53 = stops.at(-1);
+  tl.to(s, { online: 0, waitWhat: 0, duration: 0.3, ease: 'power2.in' }, p53)
+    .to(s, { confused: 0, duration: 0.5, ease: 'sine.inOut' }, p53)
+    .to(s, { showYou: 1, duration: 0.35, ease: 'power2.out' }, p53 + 0.35)
+    .to(s, { smarkWave: 1, duration: 0.4, ease: 'sine.inOut' }, p53 + 0.35)
+    .to(s, { smarkWave: 0, duration: 0.4, ease: 'sine.inOut' }, p53 + 2.1)
+    .to(s, { showYou: 0, elicitLink: 0, consensusLink: 0, paperpalLink: 0, duration: 0.3, ease: 'power2.in' }, p53 + 2.7);
+  const there10 = walkTo(10, p53 + 2.7, 'go9', 'enter10');
   tl.to(s, { studio: 1, duration: 0.35, ease: 'power2.out' }, there10 + 0.4)
     .to(s, { studioLink: 1, duration: 0.35, ease: 'power2.out' }, there10 + 0.8);
   stops.push(tl.duration());
 
-  // Page 49: Cooper on the process people have to follow
-  const p49 = stops.at(-1);
-  tl.to(s, { studio: 0, duration: 0.3, ease: 'power2.in' }, p49)
-    .to(s, { process: 1, duration: 0.35, ease: 'power2.out' }, p49 + 0.35);
+  // Page 54: Cooper on the process people have to follow
+  const p54 = stops.at(-1);
+  tl.to(s, { studio: 0, duration: 0.3, ease: 'power2.in' }, p54)
+    .to(s, { process: 1, duration: 0.35, ease: 'power2.out' }, p54 + 0.35);
   stops.push(tl.duration());
 
-  // Page 50: "Then let's automate the process ..." and into the n8n room
-  const p50 = stops.at(-1);
-  tl.to(s, { process: 0, duration: 0.3, ease: 'power2.in' }, p50)
-    .to(s, { onward: 1, duration: 0.35, ease: 'power2.out' }, p50 + 0.35)
-    .to(s, { smarkWave: 1, duration: 0.4, ease: 'sine.inOut' }, p50 + 0.35)
-    .to(s, { smarkWave: 0, duration: 0.4, ease: 'sine.inOut' }, p50 + 2.1)
-    .to(s, { onward: 0, studioLink: 0, duration: 0.3, ease: 'power2.in' }, p50 + 4.6);
-  const there11 = walkTo(11, p50 + 4.6, 'go10', 'enter11');
+  // Page 55: "Then let's automate the process ..." and into the n8n room
+  const p55 = stops.at(-1);
+  tl.to(s, { process: 0, duration: 0.3, ease: 'power2.in' }, p55)
+    .to(s, { onward: 1, duration: 0.35, ease: 'power2.out' }, p55 + 0.35)
+    .to(s, { smarkWave: 1, duration: 0.4, ease: 'sine.inOut' }, p55 + 0.35)
+    .to(s, { smarkWave: 0, duration: 0.4, ease: 'sine.inOut' }, p55 + 2.1)
+    .to(s, { onward: 0, studioLink: 0, duration: 0.3, ease: 'power2.in' }, p55 + 4.6);
+  const there11 = walkTo(11, p55 + 4.6, 'go10', 'enter11');
   tl.to(s, { n8nLink: 1, duration: 0.35, ease: 'power2.out' }, there11 + 0.4);
   stops.push(tl.duration());
 
-  // Page 51: thank you
-  const p51 = stops.at(-1);
-  tl.to(s, { thanks: 1, duration: 0.35, ease: 'power2.out' }, p51 + 0.1)
-    .to(s, { present: 1, duration: 0.6, ease: 'back.out(1.4)' }, p51 + 0.1)
-    .to(s, { present: 0, duration: 0.5, ease: 'sine.inOut' }, p51 + 2.4)
-    .to(s, { happy: 1, duration: 0.35, ease: 'power2.out' }, p51 + 2.8);
+  // Page 56: thank you
+  const p56 = stops.at(-1);
+  tl.to(s, { thanks: 1, duration: 0.35, ease: 'power2.out' }, p56 + 0.1)
+    .to(s, { present: 1, duration: 0.6, ease: 'back.out(1.4)' }, p56 + 0.1)
+    .to(s, { present: 0, duration: 0.5, ease: 'sine.inOut' }, p56 + 2.4)
+    .to(s, { happy: 1, duration: 0.35, ease: 'power2.out' }, p56 + 2.8);
   stops.push(tl.duration());
 
-  // Page 52: Cooper says goodbye and leaves the academy as a graduate
-  const p52 = stops.at(-1);
-  const door = p52 + 3.3; // the street appears
+  // Page 57: Cooper says goodbye and leaves the academy as a graduate
+  const p57 = stops.at(-1);
+  const door = p57 + 3.3; // the street appears
   const outTime = 6.2;
-  tl.to(s, { thanks: 0, happy: 0, n8nLink: 0, duration: 0.3, ease: 'power2.in' }, p52)
-    .to(s, { byeTurn: 1, duration: 0.5, ease: 'sine.inOut' }, p52 + 0.2)
-    .to(s, { byeStride: 1, duration: 0.35, ease: 'sine.out' }, p52 + 0.45)
-    .to(s, { bye: 1, duration: walkTime(EXIT), ease: steady }, p52 + 0.45)
-    .to(s, { smarkWave: 1, duration: 0.4, ease: 'sine.inOut' }, p52 + 0.5)
+  tl.to(s, { thanks: 0, happy: 0, n8nLink: 0, duration: 0.3, ease: 'power2.in' }, p57)
+    .to(s, { byeTurn: 1, duration: 0.5, ease: 'sine.inOut' }, p57 + 0.2)
+    .to(s, { byeStride: 1, duration: 0.35, ease: 'sine.out' }, p57 + 0.45)
+    .to(s, { bye: 1, duration: walkTime(EXIT), ease: steady }, p57 + 0.45)
+    .to(s, { smarkWave: 1, duration: 0.4, ease: 'sine.inOut' }, p57 + 0.5)
     .to(s, { wipe: 1, duration: 0.5, ease: 'sine.inOut' }, door - 0.55)
     .set(s, { room: 0, inside: 0, grad: 1, door: 0, cam: 0.62 }, door)
     .to(s, { wipe: 0, duration: 0.7, ease: 'sine.out' }, door + 0.05)
@@ -555,7 +605,7 @@ export function createEntrance({ cooper, volunteers, smark, llm, promptLab, note
         promptLab.update(time, s.screen, s.tech);
         if (s.room === 2) notebookRoom.update(time);
         if (s.room === 3) napkinRoom.update(time);
-        if (s.room === 4) claudeRoom.update(time, s.show);
+        if (s.room === 4) claudeRoom.update(time, s);
         if (s.room === 5) fathomRoom.update(time);
         if (s.room === 6) classroom.update(time, s.fix);
         // the same children and teacher: first put phones away and colours back
