@@ -54,12 +54,17 @@ const SECTIONS = [
     'The Gemini Notebook room, its tools and the link.',
     'This is not the end, just the start.',
   ]],
+  ['Claude', [
+    'The Claude room: it writes, explains and builds with you.',
+    'Creating projects: one course, one project.',
+    'Creating artifacts: a live chart, a solar system and a 3D graph.',
+    'Take this quiz: 12 questions on LLMs and prompting.',
+    'The LeetCode Booklet: a digital book made as an artifact.',
+    'Creating skills: teach Claude a task once, your way.',
+    'Connectors: Claude enters your daily workspace.',
+  ]],
   ['Napkin', [
     'The Napkin room: paste your text, pick a visual, edit every bit.',
-  ]],
-  ['Claude', [
-    'Claude and its connectors enter your daily workspace.',
-    'Artifacts: a live chart, a solar system and a 3D graph.',
   ]],
   ['Fathom', [
     'The Fathom room: it joins an online meeting and writes the notes.',

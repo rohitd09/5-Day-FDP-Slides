@@ -29,8 +29,8 @@ html, body { height: 100%; overflow: hidden; background: #cfe8fa; font-family: O
 }
 .link a:hover { background: #1765cc; }
 .link a:focus-visible { outline: 4px solid #373735; outline-offset: 3px; }
-#claudeLink a { background: #b9552f; }
-#claudeLink a:hover { background: #a24825; }
+#claudeLink a, #quizLink a, #bookLink a { background: #b9552f; }
+#claudeLink a:hover, #quizLink a:hover, #bookLink a:hover { background: #a24825; }
 #napkinLink a { background: #484848; }
 #napkinLink a:hover { background: #2f2f2f; }
 #fathomLink a { background: #00beff; color: #0c1c2a; }
@@ -51,8 +51,10 @@ html, body { height: 100%; overflow: hidden; background: #cfe8fa; font-family: O
 #studioLink a:hover { background: #3a4152; }
 #n8nLink a { background: #ffb9ca; color: #141414; }
 #n8nLink a:hover { background: #ffa3b9; }
-#daily p, #artifacts p, #napkin p, #fathom p, #updated p, #more p, #genially p, #repository p, #channels p, #heygen p, #researching p, #tedious p, #rightTool p, #researchAgents p, #everBuilt p, #online p, #showYou p, #studio p, #process p, #onward p { font-size: 1.5vw; }
-#artifacts strong { display: inline; color: #b9552f; }
+#claude p, #projects p, #makeIt p, #testTime p, #quiz p, #book p, #skills p, #daily p, #artifacts p, #napkin p, #fathom p, #updated p, #more p, #genially p, #repository p, #channels p, #heygen p, #researching p, #tedious p, #rightTool p, #researchAgents p, #everBuilt p, #online p, #showYou p, #studio p, #process p, #onward p { font-size: 1.5vw; }
+#makeIt p { font-size: 1.3vw; }
+#artifacts strong, #projects strong, #skills strong { display: inline; color: #b9552f; }
+#daily strong, #book strong, #quiz strong { color: #b9552f; }
 #all p { font-size: 1.7vw; }
 #context p { width: 35vw; }
 #context strong { color: #d32228; }

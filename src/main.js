@@ -39,7 +39,7 @@ async function start() {
   // fonts must be ready before any text is drawn onto the 3D signs
   await Promise.all(['400 100px Outfit', '600 100px Outfit', '700 100px Outfit', '500 100px "Google Sans"'].map((f) => document.fonts.load(f)));
   const loader = new THREE.TextureLoader();
-  const [logo, wordmark, shirtLogo, claudeLogo, connectors, napkinLogo, fathomLogo, curipodLogo, geniallyLogo, heygenLogo, elicitLogo, consensusLogo, paperpalLogo, studioLogo, worldPicture] = await Promise.all(['logo.png', 'wordmark.png', 'logo-shirt.png', 'claude.svg', 'connectors.svg', 'napkin.svg', 'fathom.svg', 'curipod.svg', 'genially.svg', 'heygen.svg', 'elicit.svg', 'consensus.svg', 'paperpal.webp', 'aistudio.png', 'previews/1.jpg'].map(async (name) => {
+  const [logo, wordmark, shirtLogo, claudeLogo, connectors, napkinLogo, fathomLogo, curipodLogo, geniallyLogo, heygenLogo, elicitLogo, consensusLogo, paperpalLogo, studioLogo, worldPicture, quiz, quizCode, bookCode, ...bookPages] = await Promise.all(['logo.png', 'wordmark.png', 'logo-shirt.png', 'claude.svg', 'connectors.svg', 'napkin.svg', 'fathom.svg', 'curipod.svg', 'genially.svg', 'heygen.svg', 'elicit.svg', 'consensus.svg', 'paperpal.webp', 'aistudio.png', 'previews/1.jpg', 'quiz.jpg', 'qr-quiz.png', 'qr-book.png', 'book-1.jpg', 'book-2.jpg', 'book-3.jpg', 'book-4.jpg'].map(async (name) => {
     const t = await loader.loadAsync(`${import.meta.env.BASE_URL}${name}`);
     t.colorSpace = THREE.SRGBColorSpace;
     t.anisotropy = 8;
@@ -71,7 +71,7 @@ async function start() {
   const promptLab = createPromptLab();
   const notebookRoom = createNotebookRoom();
   scene.add(smark.root, promptLab.root, notebookRoom.root);
-  const claudeRoom = createClaudeRoom({ logo: claudeLogo.image, connectors: connectors.image });
+  const claudeRoom = createClaudeRoom({ logo: claudeLogo.image, connectors: connectors.image, pictures: { quiz, quizCode, bookPages, bookCode } });
   const napkinRoom = createNapkinRoom(napkinLogo.image);
   const fathomRoom = createFathomRoom(fathomLogo.image);
   const classroom = createClassroom(curipodLogo.image);
@@ -169,16 +169,16 @@ async function start() {
     ['few', cooper], ['chain', cooper], ['role', cooper], ['wait', smark], ['context', smark], ['tips', smark],
     ['which', cooper], ['all', smark],
     ['talk', cooper], ['tool', smark], ['notebook', smark],
-    ['cool', smark], ['daily', smark], ['artifacts', smark], ['napkin', smark], ['fathom', smark], ['ohNo', cooper], ['fixIt', smark], ['updated', smark], ['more', smark], ['genially', smark],
+    ['cool', smark], ['claude', smark], ['projects', smark], ['makeIt', cooper], ['artifacts', smark], ['testTime', cooper], ['quiz', smark], ['book', smark], ['skills', smark], ['daily', smark], ['napkin', smark], ['fathom', smark], ['ohNo', cooper], ['fixIt', smark], ['updated', smark], ['more', smark], ['genially', smark],
     ['repository', smark], ['channels', smark], ['heygen', smark],
     ['doing', cooper], ['researching', smark], ['tedious', cooper], ['rightTool', smark], ['researchAgents', smark],
     ['everBuilt', smark], ['whyWould', cooper], ['online', smark], ['waitWhat', cooper], ['showYou', smark], ['studio', smark],
     ['process', cooper], ['onward', smark], ['thanks', cooper], ['happy', smark],
-    ['link', board, 4.1], ['claudeLink', board, 4.1], ['napkinLink', board, 4.1], ['fathomLink', board, 4.5], ['curipodLink', { root: { position: new THREE.Vector3(1.15, 0, -2) } }, 4], ['geniallyLink', board, 4.38], ['heygenLink', board, 4.5], ...['elicitLink', 'consensusLink', 'paperpalLink'].map((id, i) => [id, { root: { position: new THREE.Vector3(PLAQUES[i], 0, -2) } }, 4.58]), ['studioLink', board, 4.6], ['n8nLink', board, 4.3], // under the floating logo
+    ['link', board, 4.1], ['claudeLink', board, 4.1], ['quizLink', board, 4.1], ['bookLink', board, 4.1], ['napkinLink', board, 4.1], ['fathomLink', board, 4.5], ['curipodLink', { root: { position: new THREE.Vector3(1.15, 0, -2) } }, 4], ['geniallyLink', board, 4.38], ['heygenLink', board, 4.5], ...['elicitLink', 'consensusLink', 'paperpalLink'].map((id, i) => [id, { root: { position: new THREE.Vector3(PLAQUES[i], 0, -2) } }, 4.58]), ['studioLink', board, 4.6], ['n8nLink', board, 4.3], // under the floating logo
   ].map(([id, person, y = 2.72]) => ({ el: $(`#${id}`), id, person, y }));
   // refined prompts sit still in the middle of the picture
   const cards = ['few2', 'chain2', 'role2', 'master'].map((id) => ({ el: $(`#${id}`), id }));
-  ['teach', 'prompt', 'few', 'few2', 'chain', 'chain2', 'role', 'role2', 'master'].forEach((id) => addCopyButton($(`#${id}`)));
+  ['teach', 'prompt', 'few', 'few2', 'chain', 'chain2', 'role', 'role2', 'master', 'makeIt'].forEach((id) => addCopyButton($(`#${id}`)));
   const tipButtons = TIPS.map(({ prompt }) => addCopyButton(document.body, () => prompt));
   tipButtons.forEach((b) => b.classList.add('tip'));
   $('#wipe').before(...tipButtons);
